@@ -1,0 +1,14 @@
+C:\Users\shrey\OneDrive\Desktop\CampusEarn\campusconnect-backend\src\main\java\com\campusconnect\backend\model\User.java
+C:\Users\shrey\OneDrive\Desktop\CampusEarn\campusconnect-backend\src\main\java\com\campusconnect\backend\security\ApplicationConfig.java
+C:\Users\shrey\OneDrive\Desktop\CampusEarn\campusconnect-backend\src\main\java\com\campusconnect\backend\repository\UserRepository.java
+C:\Users\shrey\OneDrive\Desktop\CampusEarn\campusconnect-backend\src\main\java\com\campusconnect\backend\CampusconnectBackendApplication.java
+C:\Users\shrey\OneDrive\Desktop\CampusEarn\campusconnect-backend\src\main\java\com\campusconnect\backend\model\Role.java
+C:\Users\shrey\OneDrive\Desktop\CampusEarn\campusconnect-backend\src\main\java\com\campusconnect\backend\security\SecurityConfig.java
+C:\Users\shrey\OneDrive\Desktop\CampusEarn\campusconnect-backend\src\main\java\com\campusconnect\backend\dto\RegisterRequest.java
+C:\Users\shrey\OneDrive\Desktop\CampusEarn\campusconnect-backend\src\main\java\com\campusconnect\backend\controller\AuthController.java
+C:\Users\shrey\OneDrive\Desktop\CampusEarn\campusconnect-backend\src\main\java\com\campusconnect\backend\dto\AuthResponse.java
+C:\Users\shrey\OneDrive\Desktop\CampusEarn\campusconnect-backend\src\main\java\com\campusconnect\backend\dto\AuthRequest.java
+C:\Users\shrey\OneDrive\Desktop\CampusEarn\campusconnect-backend\src\main\java\com\campusconnect\backend\model\UserStatus.java
+C:\Users\shrey\OneDrive\Desktop\CampusEarn\campusconnect-backend\src\main\java\com\campusconnect\backend\security\JwtService.java
+C:\Users\shrey\OneDrive\Desktop\CampusEarn\campusconnect-backend\src\main\java\com\campusconnect\backend\service\AuthService.java
+C:\Users\shrey\OneDrive\Desktop\CampusEarn\campusconnect-backend\src\main\java\com\campusconnect\backend\security\JwtAuthenticationFilter.java

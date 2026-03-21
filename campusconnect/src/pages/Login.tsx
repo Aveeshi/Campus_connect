@@ -1,0 +1,145 @@
+import React, { useState } from 'react';
+import { useNavigate, Link } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+import { Mail, Lock, ArrowRight, Loader2, User, Shield } from 'lucide-react';
+import AuthLayout from '../components/AuthLayout';
+
+const Login: React.FC = () => {
+  const [loginType, setLoginType] = useState<'student' | 'admin'>('student');
+  const [identifier, setIdentifier] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  
+  const { login } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError('');
+    
+    if (!identifier || !password) {
+      setError('Please enter both Email/UserID and password.');
+      return;
+    }
+
+    setIsLoading(true);
+
+    try {
+      // Simulate API Call delay
+      await new Promise(resolve => setTimeout(resolve, 1500));
+      
+      // Simulate backend authentication
+      if (loginType === 'admin') {
+        if (identifier === 'admin@campusconnect.com' && password === 'admin') {
+          const mockJwt = 'eyJhbGciOiJIUzI1...admin'; // Fake JWT
+          login(mockJwt);
+          navigate('/dashboard');
+        } else {
+          throw new Error('Invalid Admin credentials');
+        }
+      } else {
+        // Student login mock
+        if (identifier === 'pending@college.edu' && password) {
+          throw new Error('Your account is currently pending Admin approval. Please try again later.');
+        } else if (identifier && password) {
+          const mockJwt = 'eyJhbGciOiJIUzI1...student'; // Fake JWT
+          login(mockJwt);
+          navigate('/dashboard');
+        } else {
+          throw new Error('Invalid Student credentials');
+        }
+      }
+    } catch (err: unknown) {
+      if (err instanceof Error) {
+        setError(err.message);
+      } else {
+        setError('An error occurred during login.');
+      }
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <AuthLayout 
+      heading="Welcome Back." 
+      subheading="Access your CampusConnect portal to stay connected with your peers, view resources, and manage your academic life."
+    >
+      <div className="auth-card">
+        <div className="auth-header">
+          <h2 className="auth-title">Sign In</h2>
+          <p className="auth-subtitle">Select your role to continue</p>
+        </div>
+
+        <div className="login-tabs">
+          <button 
+            type="button"
+            className={`tab-btn ${loginType === 'student' ? 'active' : ''}`}
+            onClick={() => { setLoginType('student'); setError(''); }}
+          >
+            <User size={18} /> Student
+          </button>
+          <button 
+            type="button"
+            className={`tab-btn ${loginType === 'admin' ? 'active' : ''}`}
+            onClick={() => { setLoginType('admin'); setError(''); }}
+          >
+            <Shield size={18} /> Admin
+          </button>
+        </div>
+
+        <form onSubmit={handleLogin}>
+          <div className="form-group">
+            <label htmlFor="identifier">Email or UserID</label>
+            <div style={{ position: 'relative' }}>
+              <input
+                id="identifier"
+                type="text"
+                className={`form-input ${error ? 'input-error' : ''}`}
+                placeholder="student@college.edu or 123456"
+                style={{ paddingLeft: '2.5rem' }}
+                value={identifier}
+                onChange={(e) => setIdentifier(e.target.value)}
+              />
+              <Mail style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)', color: '#64748b' }} size={18} />
+            </div>
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="password">Password</label>
+            <div style={{ position: 'relative' }}>
+              <input
+                id="password"
+                type="password"
+                className={`form-input ${error ? 'input-error' : ''}`}
+                placeholder="••••••••"
+                style={{ paddingLeft: '2.5rem' }}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+              />
+              <Lock style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)', color: '#64748b' }} size={18} />
+            </div>
+          </div>
+
+          <div style={{ textAlign: 'right', marginBottom: '1.25rem' }}>
+            <Link to="/forgot-password" className="forgot-password-link">Forgot Password?</Link>
+          </div>
+
+          {error && <div className="error-message">{error}</div>}
+
+          <button type="submit" className="btn-primary" disabled={isLoading}>
+            {isLoading ? <Loader2 className="animate-spin" size={20} style={{ animation: 'spin 1s linear infinite' }} /> : 'Sign In'}
+            {!isLoading && <ArrowRight size={20} />}
+          </button>
+        </form>
+
+        <div className="auth-footer">
+          Don't have an account? <Link to="/signup" className="auth-link">Sign up</Link>
+        </div>
+      </div>
+    </AuthLayout>
+  );
+};
+
+export default Login;
