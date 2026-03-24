@@ -45,6 +45,8 @@ public class AuthService {
                 .token(null)
                 .name(user.getName())
                 .role(user.getRole().name())
+                .karmaPoints(user.getKarmaPoints())
+                .ownedPerks(user.getOwnedPerks())
                 .build();
     }
 
@@ -67,6 +69,8 @@ public class AuthService {
                 .token(jwtToken)
                 .role(user.getRole().name())
                 .name(user.getName())
+                .karmaPoints(user.getKarmaPoints())
+                .ownedPerks(user.getOwnedPerks())
                 .build();
     }
 }

@@ -4,7 +4,11 @@ import type { ReactNode } from 'react';
 interface AuthContextType {
   isAuthenticated: boolean;
   token: string | null;
-  login: (token: string) => void;
+  karmaPoints: number;
+  ownedPerks: string[];
+  login: (token: string, name: string, role: string, karmaPoints: number, ownedPerks: string[]) => void;
+  updateKarma: (kp: number) => void;
+  updatePerks: (perks: string[]) => void;
   logout: () => void;
 }
 
@@ -15,18 +19,54 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     return localStorage.getItem('token') || null;
   });
 
-  const login = (newToken: string) => {
+  const [karmaPoints, setKarmaPoints] = useState<number>(() => {
+    return Number(localStorage.getItem('karmaPoints')) || 0;
+  });
+
+  const [ownedPerks, setOwnedPerks] = useState<string[]>(() => {
+    const saved = localStorage.getItem('ownedPerks');
+    return saved ? JSON.parse(saved) : [];
+  });
+
+  const login = (newToken: string, name: string, role: string, kp: number, perks: string[]) => {
     localStorage.setItem('token', newToken);
+    localStorage.setItem('userName', name);
+    localStorage.setItem('role', role);
+    localStorage.setItem('karmaPoints', kp.toString());
+    localStorage.setItem('ownedPerks', JSON.stringify(perks));
     setToken(newToken);
+    setKarmaPoints(kp);
+    setOwnedPerks(perks);
+  };
+
+  const updateKarma = (kp: number) => {
+    localStorage.setItem('karmaPoints', kp.toString());
+    setKarmaPoints(kp);
+  };
+
+  const updatePerks = (perks: string[]) => {
+    localStorage.setItem('ownedPerks', JSON.stringify(perks));
+    setOwnedPerks(perks);
   };
 
   const logout = () => {
-    localStorage.removeItem('token');
+    localStorage.clear();
     setToken(null);
+    setKarmaPoints(0);
+    setOwnedPerks([]);
   };
 
   return (
-    <AuthContext.Provider value={{ isAuthenticated: !!token, token, login, logout }}>
+    <AuthContext.Provider value={{ 
+      isAuthenticated: !!token, 
+      token, 
+      karmaPoints, 
+      ownedPerks, 
+      login, 
+      updateKarma,
+      updatePerks,
+      logout 
+    }}>
       {children}
     </AuthContext.Provider>
   );

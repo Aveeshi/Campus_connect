@@ -10,7 +10,9 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.Collection;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 @Data
 @Builder
@@ -45,6 +47,15 @@ public class User implements UserDetails {
 
     @Enumerated(EnumType.STRING)
     private UserStatus status;
+
+    @Builder.Default
+    private Integer karmaPoints = 500;
+
+    @ElementCollection(fetch = FetchType.EAGER)
+    @CollectionTable(name = "user_perks", joinColumns = @JoinColumn(name = "user_id"))
+    @Column(name = "perk_id")
+    @Builder.Default
+    private Set<String> ownedPerks = new HashSet<>();
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {

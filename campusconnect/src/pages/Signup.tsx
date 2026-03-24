@@ -55,8 +55,17 @@ const Signup: React.FC = () => {
     setIsLoading(true);
 
     try {
-      // Simulate an API multipart/form-data request delay
-      await new Promise((resolve) => setTimeout(resolve, 2000));
+      const response = await fetch('http://localhost:8081/api/auth/signup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData)
+      });
+
+      if (!response.ok) {
+        const message = await response.text();
+        throw new Error(message || 'Signup failed.');
+      }
+
       // Show pending admin approval message
       setIsSubmitted(true);
     } catch (err: unknown) {

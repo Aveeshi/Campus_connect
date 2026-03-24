@@ -26,29 +26,24 @@ const Login: React.FC = () => {
     setIsLoading(true);
 
     try {
-      // Simulate API Call delay
-      await new Promise(resolve => setTimeout(resolve, 1500));
+      const response = await fetch('http://localhost:8081/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: identifier, password })
+      });
+
+      if (!response.ok) {
+        const message = await response.text();
+        throw new Error(message || 'Invalid credentials');
+      }
+
+      const data = await response.json();
+      login(data.token, data.name, data.role, data.karmaPoints, data.ownedPerks);
       
-      // Simulate backend authentication
-      if (loginType === 'admin') {
-        if (identifier === 'admin@campusconnect.com' && password === 'admin') {
-          const mockJwt = 'eyJhbGciOiJIUzI1...admin'; // Fake JWT
-          login(mockJwt);
-          navigate('/dashboard');
-        } else {
-          throw new Error('Invalid Admin credentials');
-        }
+      if (data.role === 'ADMIN') {
+        navigate('/admin'); // Assuming there will be an admin route
       } else {
-        // Student login mock
-        if (identifier === 'pending@college.edu' && password) {
-          throw new Error('Your account is currently pending Admin approval. Please try again later.');
-        } else if (identifier && password) {
-          const mockJwt = 'eyJhbGciOiJIUzI1...student'; // Fake JWT
-          login(mockJwt);
-          navigate('/dashboard');
-        } else {
-          throw new Error('Invalid Student credentials');
-        }
+        navigate('/dashboard');
       }
     } catch (err: unknown) {
       if (err instanceof Error) {
