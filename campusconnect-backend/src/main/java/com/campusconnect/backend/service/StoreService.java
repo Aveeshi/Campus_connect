@@ -2,17 +2,19 @@ package com.campusconnect.backend.service;
 
 import com.campusconnect.backend.model.User;
 import com.campusconnect.backend.repository.UserRepository;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Set;
 
 @Service
-@RequiredArgsConstructor
 public class StoreService {
 
     private final UserRepository userRepository;
+
+    public StoreService(UserRepository userRepository) {
+        this.userRepository = userRepository;
+    }
 
     public Integer getKarmaPoints(String email) {
         return userRepository.findByEmail(email)

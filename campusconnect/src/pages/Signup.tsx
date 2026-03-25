@@ -55,10 +55,20 @@ const Signup: React.FC = () => {
     setIsLoading(true);
 
     try {
+      const signupData = new FormData();
+      
+      // Append each text field individually for @ModelAttribute mapping
+      Object.keys(formData).forEach(key => {
+        signupData.append(key, formData[key as keyof typeof formData]);
+      });
+      
+      // Append the files
+      if (collegeIdFile) signupData.append('collegeId', collegeIdFile);
+      if (aadharFile) signupData.append('aadhar', aadharFile);
+
       const response = await fetch('http://localhost:8081/api/auth/signup', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData)
+        body: signupData
       });
 
       if (!response.ok) {

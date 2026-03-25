@@ -1,0 +1,82 @@
+package com.campusconnect.backend.service;
+
+import com.campusconnect.backend.dto.TaskDTO;
+import com.campusconnect.backend.model.Task;
+import com.campusconnect.backend.model.User;
+// import com.campusconnect.backend.model.UserStatus;
+import com.campusconnect.backend.repository.TaskRepository;
+import com.campusconnect.backend.repository.UserRepository;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+
+@Service
+public class AdminService {
+
+    private final UserRepository userRepository;
+    private final TaskRepository taskRepository;
+
+    public AdminService(UserRepository userRepository, TaskRepository taskRepository) {
+        this.userRepository = userRepository;
+        this.taskRepository = taskRepository;
+    }
+
+    public List<User> getUsersByStatus(com.campusconnect.backend.model.UserStatus status) {
+        return userRepository.findAll().stream()
+                .filter(u -> u.getStatus() == status && u.getRole() != com.campusconnect.backend.model.Role.ADMIN)
+                .toList();
+    }
+
+    public List<User> getAllUsers() {
+        return userRepository.findAll().stream()
+                .filter(u -> u.getRole() != com.campusconnect.backend.model.Role.ADMIN)
+                .toList();
+    }
+
+    @Transactional
+    public void updateUserStatus(Integer id, com.campusconnect.backend.model.UserStatus status) {
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+        user.setStatus(status);
+        userRepository.save(user);
+    }
+
+    @Transactional
+    public void deleteUser(Integer userId) {
+        userRepository.deleteById(userId);
+    }
+
+    @Transactional
+    public void warnUser(Integer userId) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+        user.setWarningCount(user.getWarningCount() + 1);
+        userRepository.save(user);
+    }
+
+    public List<Task> getAllTasks() {
+        return taskRepository.findAll();
+    }
+
+    @Transactional
+    public void deleteTask(Integer taskId) {
+        taskRepository.deleteById(taskId);
+    }
+
+    public List<TaskDTO> getUserHistory(Integer userId) {
+        List<Task> posted = taskRepository.findByPosterId(userId);
+        List<Task> performed = taskRepository.findByPerformerId(userId);
+        
+        return java.util.stream.Stream.concat(posted.stream(), performed.stream())
+                .distinct()
+                .map(TaskDTO::fromEntity)
+                .sorted((a, b) -> b.getCreatedAt().compareTo(a.getCreatedAt()))
+                .toList();
+    }
+
+    public User getUserById(Integer userId) {
+        return userRepository.findById(userId)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+    }
+}

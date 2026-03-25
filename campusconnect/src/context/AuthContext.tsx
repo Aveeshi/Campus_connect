@@ -4,9 +4,11 @@ import type { ReactNode } from 'react';
 interface AuthContextType {
   isAuthenticated: boolean;
   token: string | null;
+  role: string | null;
   karmaPoints: number;
   ownedPerks: string[];
-  login: (token: string, name: string, role: string, karmaPoints: number, ownedPerks: string[]) => void;
+  status: string | null;
+  login: (token: string, name: string, role: string, karmaPoints: number, ownedPerks: string[], status: string) => void;
   updateKarma: (kp: number) => void;
   updatePerks: (perks: string[]) => void;
   logout: () => void;
@@ -19,6 +21,10 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     return localStorage.getItem('token') || null;
   });
 
+  const [role, setRole] = useState<string | null>(() => {
+    return localStorage.getItem('role') || null;
+  });
+
   const [karmaPoints, setKarmaPoints] = useState<number>(() => {
     return Number(localStorage.getItem('karmaPoints')) || 0;
   });
@@ -28,15 +34,22 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     return saved ? JSON.parse(saved) : [];
   });
 
-  const login = (newToken: string, name: string, role: string, kp: number, perks: string[]) => {
+  const [status, setStatus] = useState<string | null>(() => {
+    return localStorage.getItem('status') || null;
+  });
+
+  const login = (newToken: string, name: string, role: string, kp: number, perks: string[], newStatus: string) => {
     localStorage.setItem('token', newToken);
     localStorage.setItem('userName', name);
     localStorage.setItem('role', role);
     localStorage.setItem('karmaPoints', kp.toString());
     localStorage.setItem('ownedPerks', JSON.stringify(perks));
+    localStorage.setItem('status', newStatus);
     setToken(newToken);
+    setRole(role);
     setKarmaPoints(kp);
     setOwnedPerks(perks);
+    setStatus(newStatus);
   };
 
   const updateKarma = (kp: number) => {
@@ -51,17 +64,22 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   const logout = () => {
     localStorage.clear();
+    localStorage.removeItem('status');
     setToken(null);
+    setRole(null);
     setKarmaPoints(0);
     setOwnedPerks([]);
+    setStatus(null);
   };
 
   return (
     <AuthContext.Provider value={{ 
       isAuthenticated: !!token, 
       token, 
+      role,
       karmaPoints, 
       ownedPerks, 
+      status,
       login, 
       updateKarma,
       updatePerks,

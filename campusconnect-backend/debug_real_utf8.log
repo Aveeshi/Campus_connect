@@ -1,0 +1,9 @@
+﻿.\apache-maven-3.9.6\bin\mvn.cmd : Error: Could not find or load main class 
+org.codehaus.plexus.classworlds.launcher.Launcher
+At line:1 char:1
++ .\apache-maven-3.9.6\bin\mvn.cmd spring-boot:run > debug_signup.log 2 ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Error: Could no...uncher.Launcher:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Caused by: java.lang.ClassNotFoundException: org.codehaus.plexus.classworlds.launcher.Launcher

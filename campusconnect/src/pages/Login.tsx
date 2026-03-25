@@ -38,7 +38,7 @@ const Login: React.FC = () => {
       }
 
       const data = await response.json();
-      login(data.token, data.name, data.role, data.karmaPoints, data.ownedPerks);
+      login(data.token, data.name, data.role, data.karmaPoints, data.ownedPerks, data.status);
       
       if (data.role === 'ADMIN') {
         navigate('/admin'); // Assuming there will be an admin route

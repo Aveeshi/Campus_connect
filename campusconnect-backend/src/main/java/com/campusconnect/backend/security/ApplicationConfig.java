@@ -1,7 +1,6 @@
 package com.campusconnect.backend.security;
 
-import com.campusconnect.backend.repository.UserRepository;
-import lombok.RequiredArgsConstructor;
+// import com.campusconnect.backend.repository.UserRepository;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -14,10 +13,13 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 @Configuration
-@RequiredArgsConstructor
 public class ApplicationConfig {
 
-    private final UserRepository repository;
+    private final com.campusconnect.backend.repository.UserRepository repository;
+
+    public ApplicationConfig(com.campusconnect.backend.repository.UserRepository repository) {
+        this.repository = repository;
+    }
 
     @Bean
     public UserDetailsService userDetailsService() {
