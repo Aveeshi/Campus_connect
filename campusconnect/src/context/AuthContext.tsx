@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 interface AuthContextType {
   isAuthenticated: boolean;
   token: string | null;
+  name: string | null;
   role: string | null;
   karmaPoints: number;
   ownedPerks: string[];
@@ -11,6 +12,7 @@ interface AuthContextType {
   login: (token: string, name: string, role: string, karmaPoints: number, ownedPerks: string[], status: string) => void;
   updateKarma: (kp: number) => void;
   updatePerks: (perks: string[]) => void;
+  updateName: (newName: string) => void;
   logout: () => void;
 }
 
@@ -19,6 +21,10 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [token, setToken] = useState<string | null>(() => {
     return localStorage.getItem('token') || null;
+  });
+
+  const [name, setName] = useState<string | null>(() => {
+    return localStorage.getItem('userName') || null;
   });
 
   const [role, setRole] = useState<string | null>(() => {
@@ -46,6 +52,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     localStorage.setItem('ownedPerks', JSON.stringify(perks));
     localStorage.setItem('status', newStatus);
     setToken(newToken);
+    setName(name);
     setRole(role);
     setKarmaPoints(kp);
     setOwnedPerks(perks);
@@ -62,10 +69,16 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     setOwnedPerks(perks);
   };
 
+  const updateName = (newName: string) => {
+    localStorage.setItem('userName', newName);
+    setName(newName);
+  };
+
   const logout = () => {
     localStorage.clear();
     localStorage.removeItem('status');
     setToken(null);
+    setName(null);
     setRole(null);
     setKarmaPoints(0);
     setOwnedPerks([]);
@@ -76,6 +89,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     <AuthContext.Provider value={{ 
       isAuthenticated: !!token, 
       token, 
+      name,
       role,
       karmaPoints, 
       ownedPerks, 
@@ -83,6 +97,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       login, 
       updateKarma,
       updatePerks,
+      updateName,
       logout 
     }}>
       {children}

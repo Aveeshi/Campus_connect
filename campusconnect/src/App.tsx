@@ -10,6 +10,7 @@ import Store from './pages/Store';
 import PendingApproval from './pages/PendingApproval';
 import AdminDashboard from './pages/AdminDashboard';
 import Dashboard from './pages/Dashboard';
+import Profile from './pages/Profile';
 
 // A more advanced protected route component
 const ProtectedRoute: React.FC<{ children: React.ReactNode; adminOnly?: boolean }> = ({ children, adminOnly }) => {
@@ -80,7 +81,7 @@ function App() {
           <Route path="/forgot-password" element={<ForgotPassword />} />
           
           <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
-          <Route path="/profile" element={<ProtectedRoute><PlaceholderPage title="User Profile" /></ProtectedRoute>} />
+          <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
           <Route path="/notifications" element={<ProtectedRoute><PlaceholderPage title="Notifications" /></ProtectedRoute>} />
           <Route path="/history" element={<ProtectedRoute><PlaceholderPage title="Activity History" /></ProtectedRoute>} />
           <Route path="/earn" element={<ProtectedRoute><PlaceholderPage title="Earn Karma" /></ProtectedRoute>} />

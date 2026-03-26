@@ -79,4 +79,32 @@ public class AdminService {
         return userRepository.findById(userId)
                 .orElseThrow(() -> new RuntimeException("User not found"));
     }
+
+    public List<User> getPendingProfileUpdates() {
+        return userRepository.findByPendingEmailIsNotNullOrPendingMobileIsNotNull();
+    }
+
+    @Transactional
+    public void approveProfileUpdate(Integer userId) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+        if (user.getPendingEmail() != null) {
+            user.setEmail(user.getPendingEmail());
+            user.setPendingEmail(null);
+        }
+        if (user.getPendingMobile() != null) {
+            user.setMobile(user.getPendingMobile());
+            user.setPendingMobile(null);
+        }
+        userRepository.save(user);
+    }
+
+    @Transactional
+    public void rejectProfileUpdate(Integer userId) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+        user.setPendingEmail(null);
+        user.setPendingMobile(null);
+        userRepository.save(user);
+    }
 }

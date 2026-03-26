@@ -101,4 +101,21 @@ public class AdminController {
             return ResponseEntity.internalServerError().build();
         }
     }
+
+    @GetMapping("/profile-updates")
+    public ResponseEntity<List<User>> getPendingProfileUpdates() {
+        return ResponseEntity.ok(adminService.getPendingProfileUpdates());
+    }
+
+    @PostMapping("/profile-updates/{id}/approve")
+    public ResponseEntity<Void> approveProfileUpdate(@PathVariable(name = "id") Integer id) {
+        adminService.approveProfileUpdate(id);
+        return ResponseEntity.ok().build();
+    }
+
+    @PostMapping("/profile-updates/{id}/reject")
+    public ResponseEntity<Void> rejectProfileUpdate(@PathVariable(name = "id") Integer id) {
+        adminService.rejectProfileUpdate(id);
+        return ResponseEntity.ok().build();
+    }
 }

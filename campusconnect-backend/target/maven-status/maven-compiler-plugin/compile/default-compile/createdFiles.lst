@@ -4,8 +4,11 @@ com\campusconnect\backend\dto\AuthResponse$AuthResponseBuilder.class
 com\campusconnect\backend\dto\AuthRequest.class
 com\campusconnect\backend\security\JwtAuthenticationFilter.class
 com\campusconnect\backend\security\JwtService.class
+com\campusconnect\backend\controller\UserProfileController.class
+com\campusconnect\backend\controller\StudentFeatureController.class
 com\campusconnect\backend\service\AuthService.class
 com\campusconnect\backend\model\Task$TaskStatus.class
+com\campusconnect\backend\service\FileStorageService.class
 com\campusconnect\backend\controller\StoreController.class
 com\campusconnect\backend\dto\RegisterRequest$RegisterRequestBuilder.class
 com\campusconnect\backend\model\Task.class

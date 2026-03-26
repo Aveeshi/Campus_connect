@@ -32,6 +32,10 @@ public class User implements UserDetails {
     
     private String collegeIdPath;
     private String aadharPath;
+    private String profilePicPath;
+    
+    private String pendingEmail;
+    private String pendingMobile;
 
     @Enumerated(EnumType.STRING)
     private com.campusconnect.backend.model.Role role;
@@ -50,7 +54,7 @@ public class User implements UserDetails {
 
     public User() {}
 
-    public User(Integer id, String name, String email, String mobile, String password, String branch, String year, String collegeIdPath, String aadharPath, Role role, UserStatus status, Integer karmaPoints, Set<String> ownedPerks, Integer warningCount) {
+    public User(Integer id, String name, String email, String mobile, String password, String branch, String year, String collegeIdPath, String aadharPath, String profilePicPath, String pendingEmail, String pendingMobile, Role role, UserStatus status, Integer karmaPoints, Set<String> ownedPerks, Integer warningCount) {
         this.id = id;
         this.name = name;
         this.email = email;
@@ -60,6 +64,9 @@ public class User implements UserDetails {
         this.year = year;
         this.collegeIdPath = collegeIdPath;
         this.aadharPath = aadharPath;
+        this.profilePicPath = profilePicPath;
+        this.pendingEmail = pendingEmail;
+        this.pendingMobile = pendingMobile;
         this.role = role;
         this.status = status;
         this.karmaPoints = karmaPoints != null ? karmaPoints : 500;
@@ -86,6 +93,12 @@ public class User implements UserDetails {
     public void setCollegeIdPath(String collegeIdPath) { this.collegeIdPath = collegeIdPath; }
     public String getAadharPath() { return aadharPath; }
     public void setAadharPath(String aadharPath) { this.aadharPath = aadharPath; }
+    public String getProfilePicPath() { return profilePicPath; }
+    public void setProfilePicPath(String profilePicPath) { this.profilePicPath = profilePicPath; }
+    public String getPendingEmail() { return pendingEmail; }
+    public void setPendingEmail(String pendingEmail) { this.pendingEmail = pendingEmail; }
+    public String getPendingMobile() { return pendingMobile; }
+    public void setPendingMobile(String pendingMobile) { this.pendingMobile = pendingMobile; }
     public Role getRole() { return role; }
     public void setRole(Role role) { this.role = role; }
     public UserStatus getStatus() { return status; }
@@ -120,6 +133,9 @@ public class User implements UserDetails {
         private String year;
         private String collegeIdPath;
         private String aadharPath;
+        private String profilePicPath;
+        private String pendingEmail;
+        private String pendingMobile;
         private Role role;
         private UserStatus status;
         private Integer karmaPoints = 500;
@@ -135,6 +151,9 @@ public class User implements UserDetails {
         public UserBuilder year(String year) { this.year = year; return this; }
         public UserBuilder collegeIdPath(String path) { this.collegeIdPath = path; return this; }
         public UserBuilder aadharPath(String path) { this.aadharPath = path; return this; }
+        public UserBuilder profilePicPath(String path) { this.profilePicPath = path; return this; }
+        public UserBuilder pendingEmail(String email) { this.pendingEmail = email; return this; }
+        public UserBuilder pendingMobile(String mobile) { this.pendingMobile = mobile; return this; }
         public UserBuilder role(Role role) { this.role = role; return this; }
         public UserBuilder status(UserStatus status) { this.status = status; return this; }
         public UserBuilder karmaPoints(Integer kp) { this.karmaPoints = kp; return this; }
@@ -142,7 +161,7 @@ public class User implements UserDetails {
         public UserBuilder warningCount(Integer count) { this.warningCount = count; return this; }
 
         public User build() {
-            return new User(id, name, email, mobile, password, branch, year, collegeIdPath, aadharPath, role, status, karmaPoints, ownedPerks, warningCount);
+            return new User(id, name, email, mobile, password, branch, year, collegeIdPath, aadharPath, profilePicPath, pendingEmail, pendingMobile, role, status, karmaPoints, ownedPerks, warningCount);
         }
     }
 

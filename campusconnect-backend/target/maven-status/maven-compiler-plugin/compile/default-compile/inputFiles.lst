@@ -5,6 +5,7 @@ C:\Users\shrey\CampusConnect\CampusConnect\campusconnect-backend\src\main\java\c
 C:\Users\shrey\CampusConnect\CampusConnect\campusconnect-backend\src\main\java\com\campusconnect\backend\controller\StoreController.java
 C:\Users\shrey\CampusConnect\CampusConnect\campusconnect-backend\src\main\java\com\campusconnect\backend\controller\StudentFeatureController.java
 C:\Users\shrey\CampusConnect\CampusConnect\campusconnect-backend\src\main\java\com\campusconnect\backend\controller\TaskController.java
+C:\Users\shrey\CampusConnect\CampusConnect\campusconnect-backend\src\main\java\com\campusconnect\backend\controller\UserProfileController.java
 C:\Users\shrey\CampusConnect\CampusConnect\campusconnect-backend\src\main\java\com\campusconnect\backend\dto\AuthRequest.java
 C:\Users\shrey\CampusConnect\CampusConnect\campusconnect-backend\src\main\java\com\campusconnect\backend\dto\AuthResponse.java
 C:\Users\shrey\CampusConnect\CampusConnect\campusconnect-backend\src\main\java\com\campusconnect\backend\dto\PurchaseRequest.java

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { 
   Users, CheckCircle, XCircle, Clock, Trash2, 
-  AlertTriangle, Eye, Search, Zap, Shield, Image
+  AlertTriangle, Eye, Search, Zap, Shield, Image, Edit3
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
@@ -18,6 +18,8 @@ interface User {
   mobile: string;
   collegeIdPath?: string;
   aadharPath?: string;
+  pendingEmail?: string;
+  pendingMobile?: string;
 }
 
 interface Task {
@@ -32,9 +34,10 @@ interface Task {
 
 const AdminDashboard: React.FC = () => {
   const { token, logout } = useAuth();
-  const [activeTab, setActiveTab] = useState<'approvals' | 'users' | 'tasks'>('approvals');
+  const [activeTab, setActiveTab] = useState<'approvals' | 'users' | 'tasks' | 'profile-updates'>('approvals');
   const [users, setUsers] = useState<User[]>([]);
   const [tasks, setTasks] = useState<Task[]>([]);
+  const [profileUpdates, setProfileUpdates] = useState<User[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [filterStatus, setFilterStatus] = useState<string>('ALL');
@@ -58,7 +61,6 @@ const AdminDashboard: React.FC = () => {
         });
         if (res.ok) {
           const data = await res.json();
-          // Map to DTO format if needed, though backend returns Task entity
           setTasks(data.map((t: any) => ({
             id: t.id,
             title: t.title,
@@ -69,6 +71,11 @@ const AdminDashboard: React.FC = () => {
             createdAt: t.createdAt
           })));
         }
+      } else if (activeTab === 'profile-updates') {
+        const res = await fetch('http://localhost:8081/api/admin/profile-updates', {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (res.ok) setProfileUpdates(await res.json());
       } else {
         const res = await fetch('http://localhost:8081/api/admin/users', {
           headers: { 'Authorization': `Bearer ${token}` }
@@ -172,6 +179,9 @@ const AdminDashboard: React.FC = () => {
               <button className={`admin-tab ${activeTab === 'approvals' ? 'active' : ''}`} onClick={() => setActiveTab('approvals')}>
                 <Clock size={18} /> Approvals
               </button>
+              <button className={`admin-tab ${activeTab === 'profile-updates' ? 'active' : ''}`} onClick={() => setActiveTab('profile-updates')}>
+                <Edit3 size={18} /> Profile Edits
+              </button>
               <button className={`admin-tab ${activeTab === 'users' ? 'active' : ''}`} onClick={() => setActiveTab('users')}>
                 <Users size={18} /> Directory
               </button>
@@ -256,6 +266,57 @@ const AdminDashboard: React.FC = () => {
                 ))}
               </div>
             </div>
+          </div>
+        ) : activeTab === 'profile-updates' ? (
+          <div className="admin-table-card" style={{ padding: '2rem' }}>
+            <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#1e293b', marginBottom: '1.5rem' }}>Pending Profile Edits</h2>
+            {isLoading ? (
+              <div style={{ padding: '4rem', textAlign: 'center', color: '#64748b' }}>Loading updates...</div>
+            ) : profileUpdates.length === 0 ? (
+              <div style={{ padding: '4rem', textAlign: 'center', background: '#f8fafc', borderRadius: '1rem', border: '1px dashed #cbd5e1', color: '#64748b' }}>
+                No pending profile updates require approval.
+              </div>
+            ) : (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                {profileUpdates.map(u => (
+                  <div key={u.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '1.5rem', background: '#f8fafc', borderRadius: '12px', border: '1px solid #e2e8f0' }}>
+                    <div>
+                      <h3 style={{ margin: '0 0 0.5rem 0', fontSize: '1.1rem', color: '#1e293b' }}>{u.name}</h3>
+                      <div style={{ display: 'grid', gridTemplateColumns: 'auto 1fr', gap: '1rem', color: '#475569', fontSize: '0.9rem' }}>
+                        {u.pendingEmail && (
+                          <>
+                            <div style={{ fontWeight: 600 }}>Email Request:</div>
+                            <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+                              <span style={{ textDecoration: 'line-through', color: '#ef4444' }}>{u.email}</span>
+                              <span>→</span>
+                              <span style={{ color: '#10b981', fontWeight: 600 }}>{u.pendingEmail}</span>
+                            </div>
+                          </>
+                        )}
+                        {u.pendingMobile && (
+                          <>
+                            <div style={{ fontWeight: 600 }}>Mobile Request:</div>
+                            <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+                              <span style={{ textDecoration: 'line-through', color: '#ef4444' }}>{u.mobile || 'None'}</span>
+                              <span>→</span>
+                              <span style={{ color: '#10b981', fontWeight: 600 }}>{u.pendingMobile}</span>
+                            </div>
+                          </>
+                        )}
+                      </div>
+                    </div>
+                    <div style={{ display: 'flex', gap: '0.75rem' }}>
+                      <button className="btn-secondary" style={{ padding: '0.5rem 1rem', borderColor: '#ef4444', color: '#ef4444' }} onClick={() => handleAction(`profile-updates/${u.id}/reject`)}>
+                        <XCircle size={18} /> Reject
+                      </button>
+                      <button className="btn-primary" style={{ padding: '0.5rem 1rem', background: '#10b981', borderColor: '#10b981' }} onClick={() => handleAction(`profile-updates/${u.id}/approve`)}>
+                        <CheckCircle size={18} /> Approve Changes
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         ) : (
           <>
