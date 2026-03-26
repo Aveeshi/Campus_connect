@@ -9,6 +9,7 @@ import ForgotPassword from './pages/ForgotPassword';
 import Store from './pages/Store';
 import PendingApproval from './pages/PendingApproval';
 import AdminDashboard from './pages/AdminDashboard';
+import Dashboard from './pages/Dashboard';
 
 // A more advanced protected route component
 const ProtectedRoute: React.FC<{ children: React.ReactNode; adminOnly?: boolean }> = ({ children, adminOnly }) => {
@@ -51,22 +52,21 @@ const ProtectedRoute: React.FC<{ children: React.ReactNode; adminOnly?: boolean 
   return <>{children}</>;
 };
 
-// Placeholder Dashboard for after login
-const DashboardPlaceholder = () => {
-  const { logout, role } = useAuth();
-  return (
-    <div className="app-container" style={{ padding: '2rem', textAlign: 'center' }}>
-      <h1 className="auth-title">Welcome to CampusConnect!</h1>
-      <p style={{ marginBottom: '2rem' }} className="auth-subtitle">You are successfully logged in.</p>
-      <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', maxWidth: '600px', margin: '0 auto' }}>
-        {role === 'ADMIN' && (
-          <button onClick={() => window.location.href='/admin'} className="btn-primary" style={{ flex: 1 }}>Admin Portal</button>
-        )}
-        <button onClick={() => window.location.href='/store'} className="btn-primary" style={{ flex: 1 }}>Karma Store</button>
-        <button onClick={logout} className="btn-secondary" style={{ flex: 1 }}>Logout</button>
-      </div>
-    </div>
-  );
+// A generic placeholder for upcoming features
+const PlaceholderPage = ({ title }: { title: string }) => (
+  <div className="app-container" style={{ padding: '4rem', textAlign: 'center', minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+    <h1 style={{ fontSize: '2.5rem', fontWeight: 800, color: '#1e293b', marginBottom: '1rem' }}>{title}</h1>
+    <p style={{ color: '#64748b', fontSize: '1.1rem', marginBottom: '2rem' }}>This feature is currently under active development. We'll be adding the logic here soon once confirmed!</p>
+    <button className="btn-primary" onClick={() => window.history.back()}>Return to Dashboard</button>
+  </div>
+);
+
+// Intelligent Root Redirect based on Role
+const RootRedirect = () => {
+  const { role, isAuthenticated } = useAuth();
+  if (!isAuthenticated) return <Navigate to="/login" replace />;
+  if (role === 'ADMIN') return <Navigate to="/admin" replace />;
+  return <Navigate to="/dashboard" replace />;
 };
 
 function App() {
@@ -74,12 +74,20 @@ function App() {
     <AuthProvider>
       <Router>
         <Routes>
-          <Route path="/" element={<Navigate to="/dashboard" replace />} />
+          <Route path="/" element={<RootRedirect />} />
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
           <Route path="/forgot-password" element={<ForgotPassword />} />
           
-          <Route path="/dashboard" element={<ProtectedRoute><DashboardPlaceholder /></ProtectedRoute>} />
+          <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+          <Route path="/profile" element={<ProtectedRoute><PlaceholderPage title="User Profile" /></ProtectedRoute>} />
+          <Route path="/notifications" element={<ProtectedRoute><PlaceholderPage title="Notifications" /></ProtectedRoute>} />
+          <Route path="/history" element={<ProtectedRoute><PlaceholderPage title="Activity History" /></ProtectedRoute>} />
+          <Route path="/earn" element={<ProtectedRoute><PlaceholderPage title="Earn Karma" /></ProtectedRoute>} />
+          <Route path="/exchange" element={<ProtectedRoute><PlaceholderPage title="Item Exchange" /></ProtectedRoute>} />
+          <Route path="/mentor" element={<ProtectedRoute><PlaceholderPage title="Mentor Collab" /></ProtectedRoute>} />
+          <Route path="/market" element={<ProtectedRoute><PlaceholderPage title="Second Hand Market" /></ProtectedRoute>} />
+          <Route path="/lostfound" element={<ProtectedRoute><PlaceholderPage title="Lost & Found" /></ProtectedRoute>} />
           <Route path="/store" element={<ProtectedRoute><Store /></ProtectedRoute>} />
           <Route path="/pending" element={<ProtectedRoute><PendingApproval /></ProtectedRoute>} />
           <Route path="/admin" element={<ProtectedRoute adminOnly><AdminDashboard /></ProtectedRoute>} />
