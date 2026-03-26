@@ -1,7 +1,9 @@
 package com.campusconnect.backend.controller;
 
+import com.campusconnect.backend.dto.TaskDTO;
 import com.campusconnect.backend.model.User;
 import com.campusconnect.backend.repository.UserRepository;
+import com.campusconnect.backend.service.AdminService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
@@ -12,6 +14,7 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -20,9 +23,11 @@ import java.util.UUID;
 public class UserProfileController {
 
     private final UserRepository userRepository;
+    private final AdminService adminService;
 
-    public UserProfileController(UserRepository userRepository) {
+    public UserProfileController(UserRepository userRepository, AdminService adminService) {
         this.userRepository = userRepository;
+        this.adminService = adminService;
     }
 
     @GetMapping("/me")
@@ -37,6 +42,16 @@ public class UserProfileController {
                     user.setPassword(null);
                     return ResponseEntity.ok(user);
                 })
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    @GetMapping("/me/history")
+    public ResponseEntity<List<TaskDTO>> getUserHistory(Authentication authentication) {
+        if (authentication == null || authentication.getName() == null) {
+            return ResponseEntity.status(401).build();
+        }
+        return userRepository.findByEmail(authentication.getName())
+                .map(user -> ResponseEntity.ok(adminService.getUserHistory(user.getId())))
                 .orElse(ResponseEntity.notFound().build());
     }
 

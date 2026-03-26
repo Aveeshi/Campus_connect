@@ -16,10 +16,12 @@ public class AdminService {
 
     private final UserRepository userRepository;
     private final TaskRepository taskRepository;
+    private final NotificationService notificationService;
 
-    public AdminService(UserRepository userRepository, TaskRepository taskRepository) {
+    public AdminService(UserRepository userRepository, TaskRepository taskRepository, NotificationService notificationService) {
         this.userRepository = userRepository;
         this.taskRepository = taskRepository;
+        this.notificationService = notificationService;
     }
 
     public List<User> getUsersByStatus(com.campusconnect.backend.model.UserStatus status) {
@@ -40,6 +42,12 @@ public class AdminService {
                 .orElseThrow(() -> new RuntimeException("User not found"));
         user.setStatus(status);
         userRepository.save(user);
+        
+        notificationService.createNotification(
+            user, 
+            "Your account status has been updated to " + status + ".", 
+            com.campusconnect.backend.model.NotificationType.SYSTEM
+        );
     }
 
     @Transactional
@@ -97,6 +105,12 @@ public class AdminService {
             user.setPendingMobile(null);
         }
         userRepository.save(user);
+        
+        notificationService.createNotification(
+            user, 
+            "Your profile updates have been verified and approved by an Admin.", 
+            com.campusconnect.backend.model.NotificationType.APPROVAL
+        );
     }
 
     @Transactional
@@ -106,5 +120,11 @@ public class AdminService {
         user.setPendingEmail(null);
         user.setPendingMobile(null);
         userRepository.save(user);
+        
+        notificationService.createNotification(
+            user, 
+            "Your recent profile updates were rejected by an Admin. Please ensure your details are accurate.", 
+            com.campusconnect.backend.model.NotificationType.APPROVAL
+        );
     }
 }
