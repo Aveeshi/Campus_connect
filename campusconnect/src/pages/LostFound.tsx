@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { Plus, Search, User, Calendar, Clock } from 'lucide-react';
+import { Plus, Search, User, Calendar, Clock, ArrowLeft, Trash2 } from 'lucide-react';
 import CreateLostFoundPostModal from '../components/CreateLostFoundPostModal';
 import { useNavigate } from 'react-router-dom';
 
@@ -19,7 +19,7 @@ interface LostFoundPost {
 }
 
 const LostFound = () => {
-  const { token, name } = useAuth();
+  const { token, name, role } = useAuth();
   const navigate = useNavigate();
   const [posts, setPosts] = useState<LostFoundPost[]>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -58,6 +58,23 @@ const LostFound = () => {
     });
   };
 
+  const handleDeletePost = async (postId: number) => {
+    if (!window.confirm("Are you sure you want to delete this report?")) return;
+    try {
+      const res = await fetch(`http://localhost:8081/api/lostfound/posts/${postId}`, {
+        method: 'DELETE',
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      if (res.ok) {
+        fetchPosts();
+      } else {
+        alert("Failed to delete post.");
+      }
+    } catch (err) {
+      console.error("Error deleting post", err);
+    }
+  };
+
   // Helper to format date nicely
   const formatDate = (dateString: string) => {
     const options: Intl.DateTimeFormatOptions = { year: 'numeric', month: 'short', day: 'numeric' };
@@ -85,10 +102,26 @@ const LostFound = () => {
         <div>
           <button 
             onClick={() => navigate('/dashboard')} 
-            className="btn-secondary" 
-            style={{ marginRight: '1rem' }}
+            style={{ 
+              display: 'inline-flex', 
+              alignItems: 'center', 
+              gap: '8px', 
+              backgroundColor: '#ffffff', 
+              color: '#334155', 
+              border: '1px solid #e2e8f0', 
+              padding: '8px 16px', 
+              borderRadius: '8px', 
+              fontWeight: 600, 
+              cursor: 'pointer', 
+              transition: 'all 0.2s',
+              boxShadow: '0 1px 2px rgba(0,0,0,0.05)',
+              marginRight: '1rem'
+            }}
+            onMouseOver={(e) => { e.currentTarget.style.backgroundColor = '#f8fafc'; e.currentTarget.style.borderColor = '#cbd5e1'; }}
+            onMouseOut={(e) => { e.currentTarget.style.backgroundColor = '#ffffff'; e.currentTarget.style.borderColor = '#e2e8f0'; }}
           >
-            Dashboard
+            <ArrowLeft size={18} />
+            Return to Dashboard
           </button>
           <button 
             onClick={() => setIsModalOpen(true)} 
@@ -156,17 +189,28 @@ const LostFound = () => {
                   </div>
                 </div>
 
-                <div style={{ marginTop: 'auto' }}>
+                <div style={{ marginTop: 'auto', display: 'flex', gap: '8px' }}>
                   <button 
                     onClick={() => handleFoundClick(post)} 
                     disabled={name === post.authorName}
-                    style={{ width: '100%', padding: '12px', borderRadius: '8px', border: 'none', backgroundColor: name === post.authorName ? '#e2e8f0' : '#10b981', color: name === post.authorName ? '#94a3b8' : 'white', fontWeight: 600, cursor: name === post.authorName ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', transition: 'background-color 0.2s', boxShadow: name === post.authorName ? 'none' : '0 4px 6px rgba(16, 185, 129, 0.2)' }}
+                    style={{ flex: 1, padding: '12px', borderRadius: '8px', border: 'none', backgroundColor: name === post.authorName ? '#e2e8f0' : '#10b981', color: name === post.authorName ? '#94a3b8' : 'white', fontWeight: 600, cursor: name === post.authorName ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', transition: 'background-color 0.2s', boxShadow: name === post.authorName ? 'none' : '0 4px 6px rgba(16, 185, 129, 0.2)' }}
                     onMouseOver={(e) => { if(name !== post.authorName) e.currentTarget.style.backgroundColor = '#059669' }}
                     onMouseOut={(e) => { if(name !== post.authorName) e.currentTarget.style.backgroundColor = '#10b981' }}
                   >
                     <Search size={18} />
                     {name === post.authorName ? 'Your Report' : 'I Found It! / Chat'}
                   </button>
+                  {(name === post.authorName || role === 'ADMIN') && (
+                    <button
+                      onClick={() => handleDeletePost(post.id)}
+                      style={{ padding: '12px', borderRadius: '8px', border: '1px solid #f87171', backgroundColor: '#fef2f2', color: '#ef4444', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.2s' }}
+                      onMouseOver={(e) => { e.currentTarget.style.backgroundColor = '#fee2e2' }}
+                      onMouseOut={(e) => { e.currentTarget.style.backgroundColor = '#fef2f2' }}
+                      title="Delete Report"
+                    >
+                      <Trash2 size={18} />
+                    </button>
+                  )}
                 </div>
               </div>
             </div>

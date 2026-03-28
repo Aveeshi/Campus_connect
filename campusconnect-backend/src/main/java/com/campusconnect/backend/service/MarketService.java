@@ -3,6 +3,7 @@ package com.campusconnect.backend.service;
 import com.campusconnect.backend.dto.MarketPostDTO;
 import com.campusconnect.backend.model.MarketPost;
 import com.campusconnect.backend.model.MarketPostStatus;
+import com.campusconnect.backend.model.Role;
 import com.campusconnect.backend.model.User;
 import com.campusconnect.backend.repository.MarketPostRepository;
 import com.campusconnect.backend.repository.UserRepository;
@@ -64,5 +65,16 @@ public class MarketService {
         
         post.setStatus(MarketPostStatus.SOLD);
         marketPostRepository.save(post);
+    }
+
+    public void deletePost(Integer id, String email) {
+        User author = userRepository.findByEmail(email).orElseThrow(() -> new RuntimeException("User not found"));
+        MarketPost post = marketPostRepository.findById(id).orElseThrow(() -> new RuntimeException("Post not found"));
+        
+        if (!post.getAuthor().getId().equals(author.getId()) && author.getRole() != Role.ADMIN) {
+            throw new RuntimeException("Unauthorized to delete this post");
+        }
+        
+        marketPostRepository.delete(post);
     }
 }

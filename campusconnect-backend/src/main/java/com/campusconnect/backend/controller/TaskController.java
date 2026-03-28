@@ -35,4 +35,11 @@ public class TaskController {
         String email = SecurityContextHolder.getContext().getAuthentication().getName();
         return ResponseEntity.ok(taskService.claimTask(email, id));
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteTask(@PathVariable(name = "id") Integer id) {
+        String email = SecurityContextHolder.getContext().getAuthentication().getName();
+        taskService.deleteTask(id, email);
+        return ResponseEntity.ok().build();
+    }
 }

@@ -84,8 +84,27 @@ const Store = () => {
         {/* Header */}
         <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '3rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-            <button onClick={() => navigate('/dashboard')} className="icon-button" style={{ background: 'rgba(255,255,255,0.2)', border: 'none', borderRadius: '50%', padding: '0.5rem', cursor: 'pointer', color: 'var(--text-main)', display: 'flex', transition: 'all 0.2s' }}>
-              <ArrowLeft size={24} />
+            <button 
+              onClick={() => navigate('/dashboard')} 
+              style={{ 
+                display: 'inline-flex', 
+                alignItems: 'center', 
+                gap: '8px', 
+                backgroundColor: 'rgba(255,255,255,0.1)', 
+                color: 'var(--text-main)', 
+                border: '1px solid rgba(255,255,255,0.2)', 
+                padding: '8px 16px', 
+                borderRadius: '8px', 
+                fontWeight: 600, 
+                cursor: 'pointer', 
+                backdropFilter: 'blur(8px)',
+                transition: 'all 0.2s' 
+              }}
+              onMouseOver={(e) => { e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.2)' }}
+              onMouseOut={(e) => { e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.1)' }}
+            >
+              <ArrowLeft size={18} />
+              Return to Dashboard
             </button>
             <h1 style={{ fontSize: '2.5rem', fontWeight: 800, color: 'var(--text-main)', letterSpacing: '-0.025em' }}>
               Karma Store

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { Plus, ShoppingCart, User, IndianRupee } from 'lucide-react';
+import { Plus, ShoppingCart, User, IndianRupee, ArrowLeft, Trash2 } from 'lucide-react';
 import CreateMarketPostModal from '../components/CreateMarketPostModal';
 import { useNavigate } from 'react-router-dom';
 
@@ -18,7 +18,7 @@ interface MarketPost {
 }
 
 const Market = () => {
-  const { token, name } = useAuth();
+  const { token, name, role } = useAuth();
   const navigate = useNavigate();
   const [posts, setPosts] = useState<MarketPost[]>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -57,6 +57,23 @@ const Market = () => {
     });
   };
 
+  const handleDeletePost = async (postId: number) => {
+    if (!window.confirm("Are you sure you want to delete this listing?")) return;
+    try {
+      const res = await fetch(`http://localhost:8081/api/market/posts/${postId}`, {
+        method: 'DELETE',
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      if (res.ok) {
+        fetchPosts();
+      } else {
+        alert("Failed to delete post.");
+      }
+    } catch (err) {
+      console.error("Error deleting post", err);
+    }
+  };
+
   return (
     <div style={{ padding: '2rem 5%', maxWidth: '1200px', margin: '0 auto', minHeight: '100vh', backgroundColor: '#f8fafc' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
@@ -67,10 +84,26 @@ const Market = () => {
         <div>
           <button 
             onClick={() => navigate('/dashboard')} 
-            className="btn-secondary" 
-            style={{ marginRight: '1rem' }}
+            style={{ 
+              display: 'inline-flex', 
+              alignItems: 'center', 
+              gap: '8px', 
+              backgroundColor: '#ffffff', 
+              color: '#334155', 
+              border: '1px solid #e2e8f0', 
+              padding: '8px 16px', 
+              borderRadius: '8px', 
+              fontWeight: 600, 
+              cursor: 'pointer', 
+              transition: 'all 0.2s',
+              boxShadow: '0 1px 2px rgba(0,0,0,0.05)',
+              marginRight: '1rem'
+            }}
+            onMouseOver={(e) => { e.currentTarget.style.backgroundColor = '#f8fafc'; e.currentTarget.style.borderColor = '#cbd5e1'; }}
+            onMouseOut={(e) => { e.currentTarget.style.backgroundColor = '#ffffff'; e.currentTarget.style.borderColor = '#e2e8f0'; }}
           >
-            Dashboard
+            <ArrowLeft size={18} />
+            Return to Dashboard
           </button>
           <button 
             onClick={() => setIsModalOpen(true)} 
@@ -128,17 +161,28 @@ const Market = () => {
                   </p>
                 )}
 
-                <div style={{ marginTop: 'auto', paddingTop: '16px' }}>
+                <div style={{ marginTop: 'auto', paddingTop: '16px', display: 'flex', gap: '8px' }}>
                   <button 
                     onClick={() => handleBuyClick(post)} 
                     disabled={name === post.authorName}
-                    style={{ width: '100%', padding: '12px', borderRadius: '8px', border: 'none', backgroundColor: name === post.authorName ? '#e2e8f0' : '#f59e0b', color: name === post.authorName ? '#94a3b8' : 'white', fontWeight: 600, cursor: name === post.authorName ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', transition: 'background-color 0.2s', boxShadow: name === post.authorName ? 'none' : '0 4px 6px rgba(245, 158, 11, 0.2)' }}
+                    style={{ flex: 1, padding: '12px', borderRadius: '8px', border: 'none', backgroundColor: name === post.authorName ? '#e2e8f0' : '#f59e0b', color: name === post.authorName ? '#94a3b8' : 'white', fontWeight: 600, cursor: name === post.authorName ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', transition: 'background-color 0.2s', boxShadow: name === post.authorName ? 'none' : '0 4px 6px rgba(245, 158, 11, 0.2)' }}
                     onMouseOver={(e) => { if(name !== post.authorName) e.currentTarget.style.backgroundColor = '#d97706' }}
                     onMouseOut={(e) => { if(name !== post.authorName) e.currentTarget.style.backgroundColor = '#f59e0b' }}
                   >
                     <ShoppingCart size={18} />
                     {name === post.authorName ? 'Your Listing' : 'Buy Now / Chat'}
                   </button>
+                  {(name === post.authorName || role === 'ADMIN') && (
+                    <button
+                      onClick={() => handleDeletePost(post.id)}
+                      style={{ padding: '12px', borderRadius: '8px', border: '1px solid #f87171', backgroundColor: '#fef2f2', color: '#ef4444', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.2s' }}
+                      onMouseOver={(e) => { e.currentTarget.style.backgroundColor = '#fee2e2' }}
+                      onMouseOut={(e) => { e.currentTarget.style.backgroundColor = '#fef2f2' }}
+                      title="Delete Listing"
+                    >
+                      <Trash2 size={18} />
+                    </button>
+                  )}
                 </div>
               </div>
             </div>

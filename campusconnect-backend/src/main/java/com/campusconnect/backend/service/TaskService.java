@@ -1,6 +1,7 @@
 package com.campusconnect.backend.service;
 
 import com.campusconnect.backend.dto.TaskDTO;
+import com.campusconnect.backend.model.Role;
 import com.campusconnect.backend.model.Task;
 import com.campusconnect.backend.model.User;
 import com.campusconnect.backend.repository.TaskRepository;
@@ -81,5 +82,20 @@ public class TaskService {
                 .map(TaskDTO::fromEntity)
                 .sorted((a, b) -> b.getCreatedAt().compareTo(a.getCreatedAt()))
                 .toList();
+    }
+
+    @Transactional
+    public void deleteTask(Integer taskId, String email) {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+        
+        Task task = taskRepository.findById(taskId)
+                .orElseThrow(() -> new RuntimeException("Task not found"));
+                
+        if (!task.getPoster().getId().equals(user.getId()) && user.getRole() != Role.ADMIN) {
+            throw new RuntimeException("Unauthorized to delete this task");
+        }
+        
+        taskRepository.delete(task);
     }
 }

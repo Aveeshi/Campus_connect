@@ -41,4 +41,11 @@ public class MarketController {
         marketService.markAsSold(id, email);
         return ResponseEntity.ok().build();
     }
+
+    @DeleteMapping("/posts/{id}")
+    public ResponseEntity<Void> deletePost(@PathVariable("id") Integer id) {
+        String email = SecurityContextHolder.getContext().getAuthentication().getName();
+        marketService.deletePost(id, email);
+        return ResponseEntity.ok().build();
+    }
 }

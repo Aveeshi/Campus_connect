@@ -3,6 +3,7 @@ package com.campusconnect.backend.service;
 import com.campusconnect.backend.dto.LostFoundPostDTO;
 import com.campusconnect.backend.model.LostFoundPost;
 import com.campusconnect.backend.model.LostFoundStatus;
+import com.campusconnect.backend.model.Role;
 import com.campusconnect.backend.model.User;
 import com.campusconnect.backend.repository.LostFoundPostRepository;
 import com.campusconnect.backend.repository.UserRepository;
@@ -67,5 +68,16 @@ public class LostFoundService {
         
         post.setStatus(LostFoundStatus.RESOLVED);
         lostFoundPostRepository.save(post);
+    }
+
+    public void deletePost(Integer id, String email) {
+        User author = userRepository.findByEmail(email).orElseThrow(() -> new RuntimeException("User not found"));
+        LostFoundPost post = lostFoundPostRepository.findById(id).orElseThrow(() -> new RuntimeException("Post not found"));
+        
+        if (!post.getAuthor().getId().equals(author.getId()) && author.getRole() != Role.ADMIN) {
+            throw new RuntimeException("Unauthorized to delete this post");
+        }
+        
+        lostFoundPostRepository.delete(post);
     }
 }

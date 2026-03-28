@@ -111,9 +111,29 @@ const Chat = () => {
     <div style={{ display: 'flex', height: '100vh', backgroundColor: '#f8fafc' }}>
       {/* Sidebar */}
       <div style={{ width: '320px', borderRight: '1px solid #e2e8f0', backgroundColor: 'white', display: 'flex', flexDirection: 'column' }}>
-        <div style={{ padding: '20px', borderBottom: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <button onClick={() => navigate('/dashboard')} style={{ background: 'none', border: 'none', cursor: 'pointer' }}>
-            <ArrowLeft size={20} />
+        <div style={{ padding: '20px', borderBottom: '1px solid #e2e8f0', display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          <button 
+            onClick={() => navigate('/dashboard')} 
+            style={{ 
+              display: 'inline-flex', 
+              alignItems: 'center', 
+              gap: '8px', 
+              backgroundColor: '#ffffff', 
+              color: '#334155', 
+              border: '1px solid #e2e8f0', 
+              padding: '8px 16px', 
+              borderRadius: '8px', 
+              fontWeight: 600, 
+              cursor: 'pointer', 
+              transition: 'all 0.2s',
+              boxShadow: '0 1px 2px rgba(0,0,0,0.05)',
+              alignSelf: 'flex-start'
+            }}
+            onMouseOver={(e) => { e.currentTarget.style.backgroundColor = '#f8fafc'; e.currentTarget.style.borderColor = '#cbd5e1'; }}
+            onMouseOut={(e) => { e.currentTarget.style.backgroundColor = '#ffffff'; e.currentTarget.style.borderColor = '#e2e8f0'; }}
+          >
+            <ArrowLeft size={18} />
+            Return to Dashboard
           </button>
           <h2 style={{ fontSize: '1.25rem', fontWeight: 600, margin: 0 }}>Messages</h2>
         </div>

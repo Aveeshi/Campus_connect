@@ -3,6 +3,7 @@ package com.campusconnect.backend.service;
 import com.campusconnect.backend.dto.ExchangePostDTO;
 import com.campusconnect.backend.model.ExchangePost;
 import com.campusconnect.backend.model.ExchangePostStatus;
+import com.campusconnect.backend.model.Role;
 import com.campusconnect.backend.model.User;
 import com.campusconnect.backend.repository.ExchangePostRepository;
 import com.campusconnect.backend.repository.UserRepository;
@@ -64,5 +65,16 @@ public class ExchangeService {
         
         post.setStatus(ExchangePostStatus.CLOSED);
         exchangePostRepository.save(post);
+    }
+
+    public void deletePost(Integer id, String email) {
+        User author = userRepository.findByEmail(email).orElseThrow(() -> new RuntimeException("User not found"));
+        ExchangePost post = exchangePostRepository.findById(id).orElseThrow(() -> new RuntimeException("Post not found"));
+        
+        if (!post.getAuthor().getId().equals(author.getId()) && author.getRole() != Role.ADMIN) {
+            throw new RuntimeException("Unauthorized to delete this post");
+        }
+        
+        exchangePostRepository.delete(post);
     }
 }

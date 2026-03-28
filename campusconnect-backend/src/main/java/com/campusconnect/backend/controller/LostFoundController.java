@@ -45,4 +45,11 @@ public class LostFoundController {
         lostFoundService.resolvePost(id, email);
         return ResponseEntity.ok().build();
     }
+
+    @DeleteMapping("/posts/{id}")
+    public ResponseEntity<Void> deletePost(@PathVariable("id") Integer id) {
+        String email = SecurityContextHolder.getContext().getAuthentication().getName();
+        lostFoundService.deletePost(id, email);
+        return ResponseEntity.ok().build();
+    }
 }
