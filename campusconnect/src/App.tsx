@@ -11,6 +11,13 @@ import PendingApproval from './pages/PendingApproval';
 import AdminDashboard from './pages/AdminDashboard';
 import Dashboard from './pages/Dashboard';
 import Profile from './pages/Profile';
+import Exchange from './pages/Exchange';
+import Chat from './pages/Chat';
+import Market from './pages/Market';
+import LostFound from './pages/LostFound';
+import Earn from './pages/Earn';
+import Mentor from './pages/Mentor';
+import ProjectDashboard from './pages/ProjectDashboard';
 
 // A more advanced protected route component
 const ProtectedRoute: React.FC<{ children: React.ReactNode; adminOnly?: boolean }> = ({ children, adminOnly }) => {
@@ -84,11 +91,13 @@ function App() {
           <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
           <Route path="/notifications" element={<ProtectedRoute><PlaceholderPage title="Notifications" /></ProtectedRoute>} />
           <Route path="/history" element={<ProtectedRoute><PlaceholderPage title="Activity History" /></ProtectedRoute>} />
-          <Route path="/earn" element={<ProtectedRoute><PlaceholderPage title="Earn Karma" /></ProtectedRoute>} />
-          <Route path="/exchange" element={<ProtectedRoute><PlaceholderPage title="Item Exchange" /></ProtectedRoute>} />
-          <Route path="/mentor" element={<ProtectedRoute><PlaceholderPage title="Mentor Collab" /></ProtectedRoute>} />
-          <Route path="/market" element={<ProtectedRoute><PlaceholderPage title="Second Hand Market" /></ProtectedRoute>} />
-          <Route path="/lostfound" element={<ProtectedRoute><PlaceholderPage title="Lost & Found" /></ProtectedRoute>} />
+          <Route path="/earn" element={<ProtectedRoute><Earn /></ProtectedRoute>} />
+          <Route path="/exchange" element={<ProtectedRoute><Exchange /></ProtectedRoute>} />
+          <Route path="/chat" element={<ProtectedRoute><Chat /></ProtectedRoute>} />
+          <Route path="/mentor" element={<ProtectedRoute><Mentor /></ProtectedRoute>} />
+          <Route path="/project-dashboard" element={<ProtectedRoute><ProjectDashboard /></ProtectedRoute>} />
+          <Route path="/market" element={<ProtectedRoute><Market /></ProtectedRoute>} />
+          <Route path="/lostfound" element={<ProtectedRoute><LostFound /></ProtectedRoute>} />
           <Route path="/store" element={<ProtectedRoute><Store /></ProtectedRoute>} />
           <Route path="/pending" element={<ProtectedRoute><PendingApproval /></ProtectedRoute>} />
           <Route path="/admin" element={<ProtectedRoute adminOnly><AdminDashboard /></ProtectedRoute>} />

@@ -28,9 +28,15 @@ public class TaskService {
         User poster = userRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("User not found"));
         
+        if (dto.getReward() == null || dto.getReward() < 10) {
+            throw new RuntimeException("Task reward must be at least 10 Rupees");
+        }
+
         Task task = Task.builder()
                 .title(dto.getTitle())
                 .description(dto.getDescription())
+                .reward(dto.getReward())
+                .deadline(dto.getDeadline())
                 .poster(poster)
                 .status(Task.TaskStatus.OPEN)
                 .createdAt(LocalDateTime.now())

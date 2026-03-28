@@ -1,6 +1,7 @@
 package com.campusconnect.backend.model;
 
 import jakarta.persistence.*;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
@@ -13,6 +14,9 @@ public class Task {
 
     private String title;
     private String description;
+    
+    private Double reward;
+    private LocalDate deadline;
 
     @ManyToOne
     @JoinColumn(name = "poster_id")
@@ -29,10 +33,12 @@ public class Task {
 
     public Task() {}
 
-    public Task(Integer id, String title, String description, User poster, User performer, TaskStatus status, LocalDateTime createdAt) {
+    public Task(Integer id, String title, String description, Double reward, LocalDate deadline, User poster, User performer, TaskStatus status, LocalDateTime createdAt) {
         this.id = id;
         this.title = title;
         this.description = description;
+        this.reward = reward;
+        this.deadline = deadline;
         this.poster = poster;
         this.performer = performer;
         this.status = status;
@@ -46,6 +52,10 @@ public class Task {
     public void setTitle(String title) { this.title = title; }
     public String getDescription() { return description; }
     public void setDescription(String description) { this.description = description; }
+    public Double getReward() { return reward; }
+    public void setReward(Double reward) { this.reward = reward; }
+    public LocalDate getDeadline() { return deadline; }
+    public void setDeadline(LocalDate deadline) { this.deadline = deadline; }
     public User getPoster() { return poster; }
     public void setPoster(User poster) { this.poster = poster; }
     public User getPerformer() { return performer; }
@@ -66,6 +76,8 @@ public class Task {
         private Integer id;
         private String title;
         private String description;
+        private Double reward;
+        private LocalDate deadline;
         private User poster;
         private User performer;
         private TaskStatus status;
@@ -74,13 +86,15 @@ public class Task {
         public TaskBuilder id(Integer id) { this.id = id; return this; }
         public TaskBuilder title(String title) { this.title = title; return this; }
         public TaskBuilder description(String desc) { this.description = desc; return this; }
+        public TaskBuilder reward(Double reward) { this.reward = reward; return this; }
+        public TaskBuilder deadline(LocalDate deadline) { this.deadline = deadline; return this; }
         public TaskBuilder poster(User poster) { this.poster = poster; return this; }
         public TaskBuilder performer(User performer) { this.performer = performer; return this; }
         public TaskBuilder status(TaskStatus status) { this.status = status; return this; }
         public TaskBuilder createdAt(LocalDateTime date) { this.createdAt = date; return this; }
 
         public Task build() {
-            return new Task(id, title, description, poster, performer, status, createdAt);
+            return new Task(id, title, description, reward, deadline, poster, performer, status, createdAt);
         }
     }
 
